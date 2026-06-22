@@ -66,7 +66,13 @@ computador com RAM suficiente e, de preferencia, um notebook de cada vez.
 Prototipo de apoio a decisao para o profissional de saude: poucos campos de entrada,
 retorna a probabilidade de abandono + classificacao de risco + acoes sugeridas.
 Usa um modelo reduzido a 8 variaveis (em `models/modelo_producao.joblib`).
-Execute:
+
+## Antes de rodar o app
+O app depende do arquivo `models/modelo_producao.joblib`, que não está no repositório. Para gerá-lo, execute uma vez:
+```bash
+python src/train_app_model.py
+```
+Depois rode o app normalmente:
 ```bash
 streamlit run app/app.py
 ```
