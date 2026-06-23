@@ -13,7 +13,8 @@ projeto-tuberculose/
 │   └── processed/    -> treino.csv, teste1.csv, teste2.csv 
 ├── src/              -> codigo reutilizavel
 │   ├── data_prep.py        (feather bruto -> treino/teste1/teste2)
-│   └── preprocessing.py    (listas de variaveis + ColumnTransformer)
+│   ├── preparador.py       (classe PreparadorTB: pre-processamento que encaixa num Pipeline)
+│   └── train_app_model.py  (treina o modelo reduzido usado pelo app)
 ├── notebooks/        -> 01 a 05, na ordem da analise (rodam no VSCode)
 ├── models/           -> modelos e transformadores salvos (.joblib / .keras)
 ├── docs/             -> dicionario de dados e decisoes
@@ -26,7 +27,7 @@ projeto-tuberculose/
 - **data/raw**: a base original do SINAN (um arquivo .feather gigante). serve só para regerar os CSVs.
   - OBS: Não foi feito o upload dessa pasta para o GitHub devido ao tamanho. Dados disponíveis em: https://drive.google.com/drive/folders/1qd1XTZ8_xqACKJiJCxMC4r4fIC1h3Qag?usp=sharing
 - **data/processed**: os tres conjuntos ja limpos e divididos. Sao a entrada dos modelos.
-- **src**: scripts que os notebooks importam, para nao repetir codigo.
+- **src**: scripts que os notebooks importam, para nao repetir codigo. O `preparador.py` traz a classe `PreparadorTB`, que encaixa a preparacao dos dados num Pipeline da Scikit-Learn (junto com normalizacao, codificacao e modelo) - o "padrao ouro" do projeto.
 - **notebooks**: onde a analise acontece, passo a passo, com comentarios curtos.
 - **models**: o "cerebro" treinado, salvo para reuso (ex.: num app).
 - **docs**: documentacao (dicionario de dados, decisoes de tratamento).
